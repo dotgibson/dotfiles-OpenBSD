@@ -32,7 +32,7 @@ As root:
 
 ```sh
 pkg_add bash git
-echo 'permit persist :wheel' > /etc/doas.conf
+echo 'permit persist :wheel' >> /etc/doas.conf
 ```
 
 The user you made in the installer is already in `wheel`. For another one, with its name in
