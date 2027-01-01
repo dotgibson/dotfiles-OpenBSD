@@ -45,5 +45,3 @@ id_ed25519*
 # ── tooling state ─────────────────────────────────────────────────────────────
 .claude/settings.local.json
 
-# written by the freebsd workflow
-/desktop-pictures/

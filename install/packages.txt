@@ -1,0 +1,77 @@
+# install/packages.txt — OpenBSD package names for the modern terminal stack.
+# One per line; # comments ok. Read by bootstrap.sh and test/check-packages.sh.
+#
+# Two endings are pkg_add's own. `name--` is the plain build of a package that comes in several
+# flavours, and `name%4.0` picks one branch of a package that has several. Without them pkg_add
+# stops to ask which.
+
+# ── what bootstrap.sh itself needs (installed by hand first, see README.md) ───
+bash
+git
+
+# ── shell (tmux is in the base system) ────────────────────────
+zsh
+
+# ── modern CLI core ───────────────────────────────────────────
+eza            # ls
+bat            # cat
+fd             # find
+ripgrep        # grep
+fzf            # fuzzy finder
+delta          # git pager / diffs
+btop           # top
+duf            # df
+gron           # greppable JSON
+jujutsu        # jj
+difftastic     # difft
+lnav           # log viewer
+hyperfine      # benchmarking
+shellcheck
+shfmt          # shell formatter
+# Not packaged for OpenBSD: zoxide, yazi, lazygit, dust, procs, sd, tealdeer, glow, gum, xh,
+# doggo, jc, jnv, ast-grep, ouch, gping, viddy, carapace, git-absorb, sesh, watchexec, mise, op.
+# The package `yq` is the Python one, which speaks another language than the yq meant here.
+# os/openbsd.capabilities marks them optional.
+
+# ── prompt / history / git ────────────────────────────────────
+starship
+atuin
+github-cli     # gh
+uv             # per-project Python
+
+# ── editor ────────────────────────────────────────────────────
+neovim
+tree-sitter-cli   # nvim-treesitter builds parsers with it and the base system's cc
+py3-neovim        # Neovim's Python provider
+gmake             # one plugin's Makefile needs GNU make
+
+# ── languages ─────────────────────────────────────────────────
+node           # with npm
+python%3
+py3-pip
+go
+ruby%4.0
+rust
+lua%5.4
+
+# ── language servers, linters, formatters ─────────────────────
+# Mason has no OpenBSD build of these, so Neovim uses the ones on PATH.
+lua-language-server
+stylua
+luacheck
+gopls
+rust-analyzer
+terraform-ls
+ruff
+py3-yamllint
+# Large, so left to you. Uncomment, or: doas pkg_add <name>
+# clang-tools-extra   # clangd
+
+# ── misc ──────────────────────────────────────────────────────
+curl
+wget
+jq
+w3m--          # terminal web browser
+direnv
+gawk
+unzip--
