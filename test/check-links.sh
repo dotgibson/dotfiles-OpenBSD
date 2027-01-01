@@ -105,7 +105,7 @@ fi
 for f in "$REPO"/core/zsh/*.zsh; do
   [[ -e "$f" && "${f##*/}" != loader.zsh ]] && check_link "$CFG/zsh/$(basename "$f")" "$f"
 done
-for pair in "core/starship/starship.toml:$CFG/starship.toml" "core/tmux/tmux.conf:$CFG/tmux/tmux.conf" \
+for pair in "core/starship/starship.toml:$CFG/starship.toml" "core/tmux/tmux.conf:$CFG/tmux/tmux.conf" "core/tmux/tmux.conf:$tmp/home/.tmux.conf" \
   "core/tmux/tmux.reset.conf:$CFG/tmux/tmux.reset.conf" "core/nvim:$CFG/nvim" \
   "core/git/gitconfig:$tmp/home/.gitconfig"; do
   src="$REPO/${pair%%:*}"

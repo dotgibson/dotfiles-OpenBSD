@@ -36,9 +36,17 @@ if [[ "$(uname -s)" != OpenBSD ]]; then
 fi
 
 # Works the whole install out without doing it, and needs no root.
-out="$(pkg_add -nI "${pkgs[@]}" 2>&1)" || { cat <<<"$out" >&2; exit 2; }
+# Its exit status is no help: btop and neovim need a menu helper that a real install would have
+# put there first, and without it pkg_add counts them as failed.
+out="$(pkg_add -nI "${pkgs[@]}" 2>&1)"
 if grep -E "^(Can't find|Ambiguous|Can't install|Couldn't find)" <<<"$out" >&2; then
   echo "Look for a new name with 'pkg_info -Q'" >&2
+  exit 2
+fi
+if grep 'Error in' <<<"$out" | grep -v '@tag .* definition not found' >&2; then exit 2; fi
+if ! grep -q ': ok$' <<<"$out"; then
+  tail -n 20 <<<"$out" >&2
+  echo "pkg_add named no package it could install" >&2
   exit 2
 fi
 echo "all names resolve"

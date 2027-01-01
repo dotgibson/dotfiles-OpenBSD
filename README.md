@@ -68,7 +68,8 @@ packages here.
   The shared configuration works without them.
 - The package `yq` is a different program with the same name, so it is left out too.
 - `doas` does what `sudo` does elsewhere, and typing `sudo` runs it.
-- tmux is the one in the base system.
+- tmux is the one in the base system. It reads only `~/.tmux.conf`, so the installer links that to
+  the same configuration.
 - OpenBSD names Ruby after its version (`ruby40`), so the installer links plain `ruby` and `gem`
   in `~/.local/bin`.
 - Languages and Neovim's language servers come from packages. `clangd` is large, so it is listed

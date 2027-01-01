@@ -134,6 +134,8 @@ bootstrap_wire_post_loader() {
     blib_link "$DOTFILES/zsh/zshenv.zsh" "$HOME/.zshenv"
     blib_link "$DOTFILES/zsh/zprofile.zsh" "$CONFIG/zsh/.zprofile"
   fi
+  # The base system's tmux reads ~/.tmux.conf only, never ~/.config/tmux.
+  if blib_want tmux; then blib_link "$DOTFILES/core/tmux/tmux.conf" "$HOME/.tmux.conf"; fi
   # What os/openbsd.capabilities runs by name.
   blib_link "$DOTFILES/scripts/openbsd-pkg.sh" "$HOME/.local/bin/openbsd-pkg"
   _openbsd_plain_names
