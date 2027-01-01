@@ -1,0 +1,40 @@
+# os/openbsd.capabilities — how OpenBSD updates, read by Core's `up`, the daily job and
+# core-doctor. Linked to $ZDOTDIR/os.capabilities by bootstrap.sh. It is READ, not sourced:
+# values are plain text to the end of the line, so a comment never goes beside one.
+#
+# PACKAGES ONLY. The base system has its own commands, syspatch and sysupgrade, and they can
+# need a reboot. The last step of `up` says how it stands.
+
+# ── package-manager verbs ─────────────────────────────────────────────────────
+# pkg_add reads the mirror afresh every time; there is no catalogue to refresh.
+PKG_REFRESH=true
+PKG_UPGRADE=doas pkg_add -u
+PKG_INSTALL=doas pkg_add
+PKG_REMOVE=doas pkg_delete
+PKG_SEARCH=pkg_info -Q
+PKG_OWNS=pkg_info -E
+PKG_COUNT_PENDING=openbsd-pkg pending
+# It exits non-zero only when it could not answer.
+PKG_COUNT_EXIT_TRUSTED=1
+
+# The package tools are in the base system; openbsd-pkg is this repo's script.
+PKG_UNLISTED_TOOLS=true pkg_add pkg_delete pkg_info openbsd-pkg
+
+# An ordinary system that changes in place. Said aloud because a Core that does not know
+# pkg_add yet then goes by this instead of refusing.
+PROVISIONER=mutable
+
+# ── scheduler ─────────────────────────────────────────────────────────────────
+SCHEDULER=cron
+
+# ── how `up` applies ──────────────────────────────────────────────────────────
+PKG_ASSUME_YES=-I
+PKG_UPGRADE_PARTIAL=doas pkg_add -u
+PKG_CLEANUP=openbsd-pkg cleanup
+
+# MAINT_UNATTENDED_UPGRADE is left out on purpose: the daily job does not upgrade system
+# packages here until that has been tried on a real machine.
+
+# ── core-doctor ───────────────────────────────────────────────────────────────
+# What OpenBSD does not package (install/packages.txt).
+TOOLS_OPTIN=zoxide yazi lazygit dust procs sd tldr glow gum xh doggo jc jnv ast-grep ouch gping viddy carapace git-absorb sesh watchexec mise op yq ty
