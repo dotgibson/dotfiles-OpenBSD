@@ -81,12 +81,12 @@ packages here.
 - `os/openbsd.zsh`: package shortcuts, tmux on login ([the list](aliases.md))
 - `os/openbsd.capabilities`: how Core's `up` and `core-doctor` work here
 - `scripts/openbsd-pkg.sh`: which updates are waiting, and the base system reminder
-- `test/`: `make test` runs anywhere; `test/full-install.sh` runs in an OpenBSD virtual machine
+- `test/`: `gmake test` runs anywhere; `test/full-install.sh` runs in an OpenBSD virtual machine
 - `core/`: the shared layer, vendored from
   [dotfiles-core](https://github.com/dotgibson/dotfiles-core). Never edit it here; it arrives
   as a pull request with each Core release
 
-`make help` lists the local checks.
+`gmake help` lists the local checks. The Makefile needs GNU make, which OpenBSD calls `gmake`.
 
 ## License
 

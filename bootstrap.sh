@@ -17,6 +17,9 @@ set -eEuo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
+# zsh/zshenv.zsh points every new shell here, so .zshrc has to land here too, whatever the
+# shell running this exports.
+export ZDOTDIR="$CONFIG/zsh"
 
 # ── what this bootstrap IS (read by blib_main) ────────────────────────────────
 # shellcheck disable=SC2034  # read by the vendored driver, which shellcheck cannot see
@@ -127,8 +130,10 @@ bootstrap_provision() {
 # ── this repo's own links ─────────────────────────────────────────────────────
 # shellcheck disable=SC2329
 bootstrap_wire_post_loader() {
-  blib_link "$DOTFILES/zsh/zshenv.zsh" "$HOME/.zshenv"
-  blib_link "$DOTFILES/zsh/zprofile.zsh" "$CONFIG/zsh/.zprofile"
+  if blib_want zsh; then
+    blib_link "$DOTFILES/zsh/zshenv.zsh" "$HOME/.zshenv"
+    blib_link "$DOTFILES/zsh/zprofile.zsh" "$CONFIG/zsh/.zprofile"
+  fi
   # What os/openbsd.capabilities runs by name.
   blib_link "$DOTFILES/scripts/openbsd-pkg.sh" "$HOME/.local/bin/openbsd-pkg"
   _openbsd_plain_names

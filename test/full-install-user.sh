@@ -61,7 +61,8 @@ for mode in -n -y; do
     bad "up $mode: $(tail -n 30 <<<"$out")"
   fi
 done
-openbsd-pkg pending | tee /tmp/pending
+openbsd-pkg pending >/tmp/pending || bad "openbsd-pkg pending after up exited $?"
+cat /tmp/pending
 if [[ -s /tmp/pending ]]; then bad "packages are still waiting after up"; else ok "nothing left to upgrade"; fi
 if [[ "$(uname -rv)" == "$release" ]]; then ok "up left the base system alone"; else bad "up changed the base system"; fi
 
@@ -86,7 +87,8 @@ ulimit -a
 section "Neovim"
 timeout 600 nvim --headless '+Lazy! restore' +qa >/tmp/nvim.log 2>&1 || bad "plugin install: $(tail -n 20 /tmp/nvim.log)"
 timeout 120 nvim --headless README.md +qa 2>&1 | tee /tmp/nvim2.log
-if grep -qE 'E[0-9]+:|Error' /tmp/nvim2.log; then bad "Neovim starts with errors"; else ok "Neovim starts"; fi
+code=$?
+if ((code)) || grep -qE 'E[0-9]+:|Error' /tmp/nvim2.log; then bad "Neovim starts with errors (exit $code)"; else ok "Neovim starts"; fi
 
 section "daily job"
 zsh -ic maint-install </dev/null || bad "maint-install"
@@ -97,7 +99,7 @@ if grep '✗' /tmp/maint.log; then
   bad "the daily job reported a failure"
   # Each step's own output goes to the log file, not to the screen.
   tail -n 200 "${XDG_STATE_HOME:-$HOME/.local/state}"/*/maint.log
-elif grep -q '✓' /tmp/maint.log; then
+elif grep -q 'dotfiles-maint done' /tmp/maint.log; then
   ok "daily job"
 else
   bad "the daily job did nothing"
