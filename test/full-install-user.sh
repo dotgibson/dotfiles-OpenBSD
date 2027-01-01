@@ -74,6 +74,8 @@ echo
 tmux kill-server
 
 section "facts Core may need"
+tmux start-server\; show-environment -g TMUX_PLUGIN_MANAGER_PATH
+tmux -V
 t0=$SECONDS
 timeout 20 sh -c 'sleep 9 >/dev/null 2>&1 & true'
 echo "timeout came back after $((SECONDS - t0))s (9 would mean it waits for background children)"
@@ -93,6 +95,8 @@ timeout --foreground 1200 bash core/maint/dotfiles-maint.sh >/tmp/maint.log 2>&1
 tail -n 80 /tmp/maint.log
 if grep '✗' /tmp/maint.log; then
   bad "the daily job reported a failure"
+  # Each step's own output goes to the log file, not to the screen.
+  tail -n 200 "${XDG_STATE_HOME:-$HOME/.local/state}"/*/maint.log
 elif grep -q '✓' /tmp/maint.log; then
   ok "daily job"
 else

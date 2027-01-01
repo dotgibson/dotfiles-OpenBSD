@@ -36,7 +36,7 @@ if [[ "$(uname -s)" != OpenBSD ]]; then
 fi
 
 # Works the whole install out without doing it, and needs no root.
-out="$(pkg_add -nI "${pkgs[@]}" 2>&1)" || { tail -n 20 <<<"$out" >&2; exit 2; }
+out="$(pkg_add -nI "${pkgs[@]}" 2>&1)" || { cat <<<"$out" >&2; exit 2; }
 if grep -E "^(Can't find|Ambiguous|Can't install|Couldn't find)" <<<"$out" >&2; then
   echo "Look for a new name with 'pkg_info -Q'" >&2
   exit 2
