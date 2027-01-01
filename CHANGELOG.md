@@ -14,3 +14,8 @@ This covers the OpenBSD layer only. The version of Core it carries is in
   links the shared configuration and makes zsh the login shell, on OpenBSD 8.0.
 - **`up` updates packages and never the base system.** It ends with how many base patches are
   waiting and how to install them; `base-check` shows it.
+
+### Fixed
+
+- **The setup steps no longer replace an existing `/etc/doas.conf`.** The README's command now
+  adds its line to the file.
