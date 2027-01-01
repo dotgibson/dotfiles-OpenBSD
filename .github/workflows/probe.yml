@@ -1,0 +1,16 @@
+name: probe
+on: push
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
+        with:
+          release: '8.0'
+          run: sh test/probe.sh

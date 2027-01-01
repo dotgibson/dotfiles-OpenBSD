@@ -1,0 +1,12 @@
+echo "== base"; uname -a; id; df -h; sysctl hw.physmem hw.ncpu 2>/dev/null
+for t in bash git sudo doas timeout realpath readlink mktemp seq nproc sha256sum sha256 getent chsh usermod tput infocmp ifconfig crontab cc clang make gmake tar xz unzip curl ftp tmux lsof stat awk gawk script column base64 less zsh perl env install hostname dbus-daemon X startx xterm pkgin pkg_add; do p=$(command -v $t) && echo "have $t $p" || echo "NO $t"; done
+mktemp; mktemp -d; infocmp tmux-256color >/dev/null 2>&1 && echo "terminfo tmux-256color" || echo "NO terminfo tmux-256color"
+cat /etc/shells; date; printf x | base64; printf 'a\n' | sed -E 's/a/b/'; stat -c %a / 2>&1 | head -1; stat -f %Lp / 2>&1 | head -1; readlink -f /etc; tar --version 2>&1 | head -1
+cat /etc/installurl; cat /etc/doas.conf; ls /etc/examples/doas.conf; cat /etc/login.conf | grep -A8 '^default\|^staff'
+echo "== names"
+for n in bash git sudo zsh eza bat fd ripgrep fzf delta git-delta btop duf gron jujutsu difftastic lnav hyperfine shellcheck shfmt starship atuin github-cli uv neovim tree-sitter-cli tree-sitter node python3 py3-pip go ruby rust lua lua-language-server stylua luacheck lua54-luacheck gopls gotools wget curl jq w3m direnv gawk go-yq yq py3-jc jc py3-neovim py3-pynvim zoxide lazygit yazi mise dust procs sd tealdeer glow gum xh doggo gping watchexec coreutils gmake gnu-tar unzip xz i3 xrdp polybar picom rofi alacritty ruff py3-ruff yamllint terraform-ls golangci-lint rust-analyzer clang-tools-extra nerd-fonts jetbrains-mono ncurses terminfo ugrep helix carapace luarocks noto-emoji; do r=$(pkg_info -Q "$n" 2>/dev/null | grep -E "^$n-[0-9]" | tr '\n' ' '); echo "$n => ${r:-NONE ($(pkg_info -Q "$n" 2>/dev/null | head -4 | tr '\n' ' '))}"; done
+echo "== updates"; pkg_add -un 2>&1 | tail -5; echo "rc $?"; syspatch -c; echo "syspatch rc $?"; uname -r; sysctl kern.version
+pkg_add -I bash git zsh 2>&1 | tail -5; echo rc $?; pkg_add -I nosuchpkg eza 2>&1 | tail; echo "rc missing=$?"; command -v eza
+pkg_add -I node python%3.13 2>&1 | tail -5; pkg_add -I python%3 2>&1 | tail -8; pkg_add -I ruby 2>&1 | tail -8; pkg_add -I lua 2>&1 | tail -8; pkg_add -I ruby%3 2>&1 | tail -4;  pkg_add -I gawk rust go 2>&1 | tail -4
+pkg_info -m | tail -40; pkg_info -E $(command -v eza); pkg_info -W /usr/local/bin/eza; pkg_delete -an 2>&1 | tail -3; df -h
+echo "== as user, count"; useradd -m -G wheel tester; echo 'permit nopass :wheel' >/etc/doas.conf; su -l tester -c 'pkg_add -un 2>&1 | tail -5; echo rc; pkg_info -Q eza; ulimit -a; doas id'
